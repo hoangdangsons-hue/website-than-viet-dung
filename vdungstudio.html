@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Website cá nhân - Thân Việt Dũng</title>
+
+    <style>
+        /* Cài đặt chung */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        /* Ảnh nền */
+        body {
+            font-family: Arial, sans-serif;
+
+            background-image: url("file:///C:/Users/ASUS/Downloads/78b76ce0-802d-4610-83fb-ebb5c9f35177.jpg");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+
+            color: white;
+        }
+
+        /* Lớp nền tối giúp dễ nhìn chữ */
+        .overlay {
+            min-height: 100vh;
+            background-color: rgba(0, 0, 0, 0.55);
+        }
+
+        /* ================= MENU ================= */
+
+        nav {
+            width: 100%;
+            height: 70px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 0 8%;
+
+            background-color: rgba(0, 0, 0, 0.8);
+
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            z-index: 1000;
+        }
+
+        nav h2 {
+            font-size: 24px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: yellow;
+        }
+
+
+        /* ================= TRANG CHỦ ================= */
+
+        #trangchu {
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            padding: 100px 20px;
+        }
+
+        .intro {
+            width: 600px;
+            max-width: 100%;
+
+            padding: 40px;
+
+            background-color: rgba(0, 0, 0, 0.7);
+
+            border-radius: 20px;
+
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .intro h1 {
+            font-size: 45px;
+            margin-bottom: 25px;
+        }
+
+        .intro p {
+            font-size: 20px;
+            line-height: 2;
+        }
+
+        .intro span {
+            color: yellow;
+            font-weight: bold;
+        }
+
+
+        /* ================= MỤC LỤC ================= */
+
+        #mucluc {
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 100px 20px;
+        }
+
+        .box {
+            width: 700px;
+            max-width: 100%;
+
+            padding: 40px;
+
+            background-color: rgba(0, 0, 0, 0.75);
+
+            border-radius: 20px;
+
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .box h2 {
+            text-align: center;
+            font-size: 35px;
+            margin-bottom: 30px;
+        }
+
+        .box ul {
+            list-style: none;
+        }
+
+        .box ul li {
+            font-size: 20px;
+            padding: 15px;
+            margin-bottom: 10px;
+
+            background-color: rgba(255, 255, 255, 0.1);
+
+            border-radius: 10px;
+        }
+
+
+        /* ================= Ý KIẾN ================= */
+
+        #ykien {
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 100px 20px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+
+            margin-top: 15px;
+
+            padding: 15px;
+
+            border: none;
+            border-radius: 10px;
+
+            font-size: 16px;
+        }
+
+        textarea {
+            height: 150px;
+            resize: none;
+        }
+
+        button {
+            width: 100%;
+
+            margin-top: 20px;
+            padding: 15px;
+
+            border: none;
+            border-radius: 10px;
+
+            font-size: 18px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.03);
+        }
+
+
+        /* ================= MẠNG XÃ HỘI ================= */
+
+        .social {
+            text-align: center;
+
+            padding: 60px 20px;
+
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .social h2 {
+            margin-bottom: 25px;
+            font-size: 30px;
+        }
+
+        .social a {
+            display: inline-block;
+
+            margin: 10px;
+
+            padding: 15px 30px;
+
+            background-color: white;
+
+            color: black;
+
+            text-decoration: none;
+
+            font-size: 18px;
+            font-weight: bold;
+
+            border-radius: 10px;
+
+            transition: 0.3s;
+        }
+
+        .social a:hover {
+            transform: scale(1.1);
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            text-align: center;
+
+            padding: 25px;
+
+            background-color: black;
+
+            font-size: 16px;
+        }
+
+
+        /* ================= ĐIỆN THOẠI ================= */
+
+        @media (max-width: 700px) {
+
+            nav {
+                height: auto;
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            nav ul {
+                margin-top: 15px;
+            }
+
+            nav ul li {
+                margin: 0 10px;
+            }
+
+            nav ul li a {
+                font-size: 14px;
+            }
+
+            .intro h1 {
+                font-size: 32px;
+            }
+
+            .intro p {
+                font-size: 17px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <div class="overlay">
+
+        <!-- ================= MENU ================= -->
+
+        <nav>
+
+            <h2>THÂN VIỆT DŨNG</h2>
+
+            <ul>
+                <li>
+                    <a href="#trangchu">Trang chủ</a>
+                </li>
+
+                <li>
+                    <a href="#mucluc">Mục lục</a>
+                </li>
+
+                <li>
+                    <a href="#ykien">Ý kiến</a>
+                </li>
+
+                <li>
+                    <a href="#lienhe">Liên hệ</a>
+                </li>
+            </ul>
+
+        </nav>
+
+
+        <!-- ================= TRANG CHỦ ================= -->
+
+        <section id="trangchu">
+
+            <div class="intro">
+
+                <h1>Xin chào!</h1>
+
+                <p>
+                    Chào mừng bạn đến với website cá nhân của
+                    <br>
+
+                    <span>THÂN VIỆT DŨNG</span>
+
+                    <br><br>
+
+                    🎂 Sinh năm: <span>1985</span>
+
+                    <br>
+
+                    📍 Quê quán: <span>Bắc Giang</span>
+
+                    <br><br>
+
+                    Đây là trang web giới thiệu thông tin cá nhân
+                    và các trang mạng xã hội của tôi.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= MỤC LỤC ================= -->
+
+        <section id="mucluc">
+
+            <div class="box">
+
+                <h2>📋 MỤC LỤC</h2>
+
+                <ul>
+
+                    <li>
+                        👤 Họ và tên: Thân Việt Dũng
+                    </li>
+
+                    <li>
+                        🎂 Năm sinh: 1985
+                    </li>
+
+                    <li>
+                        📍 Quê quán: Bắc Giang
+                    </li>
+
+                    <li>
+                        🌐 Facebook
+                    </li>
+
+                    <li>
+                        📸 Instagram
+                    </li>
+
+                    <li>
+                        💬 Gửi ý kiến
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= Ý KIẾN ================= -->
+
+        <section id="ykien">
+
+            <div class="box">
+
+                <h2>💬 ĐÓNG GÓP Ý KIẾN</h2>
+
+                <p>
+                    Hãy để lại ý kiến hoặc lời nhắn của bạn:
+                </p>
+
+                <input
+                    type="text"
+                    id="ten"
+                    placeholder="Nhập tên của bạn"
+                >
+
+                <textarea
+                    id="ykiennguoidung"
+                    placeholder="Nhập ý kiến của bạn..."
+                ></textarea>
+
+                <button onclick="guiYKien()">
+                    GỬI Ý KIẾN
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= LIÊN HỆ ================= -->
+
+        <section class="social" id="lienhe">
+
+            <h2>🌐 KẾT NỐI VỚI TÔI</h2>
+
+            <a
+                href="https://www.facebook.com/share/1BzmSGVeij/"
+                target="_blank"
+            >
+                Facebook
+            </a>
+
+
+            <a
+                href="https://www.instagram.com/vdxng_stuv/"
+                target="_blank"
+            >
+                Instagram
+            </a>
+
+        </section>
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer>
+
+            <p>
+                © 2026 - Website cá nhân của Thân Việt Dũng
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        function guiYKien() {
+
+            let ten =
+                document.getElementById("ten").value;
+
+            let ykien =
+                document.getElementById("ykiennguoidung").value;
+
+
+            if (ten == "" || ykien == "") {
+
+                alert("Vui lòng nhập đầy đủ tên và ý kiến!");
+
+            } else {
+
+                alert(
+                    "Cảm ơn " +
+                    ten +
+                    " đã gửi ý kiến!"
+                );
+
+                document.getElementById("ten").value = "";
+
+                document.getElementById("ykiennguoidung").value = "";
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
